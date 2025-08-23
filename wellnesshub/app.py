@@ -1,10 +1,15 @@
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from groq import Groq
 import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 app = FastAPI()
 
@@ -17,31 +22,36 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Serve static files
+# Mount static files. Note the updated paths.
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# Configure Jinja2Templates to serve HTML templates
+templates = Jinja2Templates(directory="templates")
 
 # Groq Client (replace with your API key)
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
- # Paste your key here
 client = Groq(api_key=GROQ_API_KEY)
 
 class ChatRequest(BaseModel):
     message: str
-    context: str = ""  # Optional context for specific features
+    context: str = ""
 
-# Root: Serve index.html
+# Root: Serve index.html using a template
 @app.get("/", response_class=HTMLResponse)
-async def root():
-    with open("static/index.html", "r") as f:
-        return f.read()
+async def root(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+# New endpoint to serve the chatbot page
+@app.get("/chatbot", response_class=HTMLResponse)
+async def get_chatbot(request: Request):
+    return templates.TemplateResponse("chatbot.html", {"request": request})
 
 # Chatbot endpoint (for Medical FAQ, Symptom Checker, etc.)
 @app.post("/api/chat")
 async def chat(req: ChatRequest):
     try:
-        # Use Groq's chat completion (Mixtral model for fast responses)
         completion = client.chat.completions.create(
-            model="mixtral-8x7b-32768",
+            model="llama-3.3-70b-versatile",
             messages=[
                 {"role": "system", "content": "You are a helpful medical and emotional support AI. Provide accurate, empathetic responses. For symptoms, suggest possible causes but advise seeing a doctor. For mood, offer positive suggestions."},
                 {"role": "user", "content": f"{req.context} {req.message}"}

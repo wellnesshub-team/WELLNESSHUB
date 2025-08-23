@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellnessHub - Health & Wellness Platform</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+            </div>
+            
+            <button class="add-button" onclick="addNewChat()">+</button>
+            
+            <div class="nav-section">
+                <div class="nav-item active" onclick="setActiveNav(this, 'home')">
+                    <span class="nav-icon">🏠</span>
+                    Home
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'account')">
+                    <span class="nav-icon">👤</span>
+                    My account
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'personalize')">
+                    <span class="nav-icon">✓</span>
+                    Personalize
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'notifications')">
+                    <span class="nav-icon">🔔</span>
+                    Notifications
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'appearance')">
+                    <span class="nav-icon">🎨</span>
+                    Appearance
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'purchases')">
+                    <span class="nav-icon">💳</span>
+                    Purchases
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'settings')">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'voice')">
+                    <span class="nav-icon">✓</span>
+                    Voice Support
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'language')">
+                    <span class="nav-icon">🌐</span>
+                    Language
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'incognito')">
+                    <span class="nav-icon">👤</span>
+                    Incognito
+                </div>
+                <div class="nav-item" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    Logout
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <div class="profile-pic"></div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>How can I help you today?</h1>
+                <button class="login-btn" onclick="login()">Login</button>
+            </div>
+            
+            <div class="chat-container"></div>
+            
+            <div class="content">
+                <div class="suggestions-grid">
+                    <div class="suggestion-card" onclick="selectSuggestion('fever')">
+                        <div class="card-header">
+                            <span class="card-icon">🤒</span>
+                            <span class="card-title">Check symptoms for fever and sore throat</span>
+                        </div>
+                        <div class="card-description">
+                            Ask WellnessHub about possible causes, home care tips, and when to see a doctor.
+                        </div>
+                    </div>
+                    
+                    <div class="suggestion-card" onclick="selectSuggestion('firstaid')">
+                        <div class="card-header">
+                            <span class="card-icon">🩹</span>
+                            <span class="card-title">Get quick first-aid help</span>
+                        </div>
+                        <div class="card-description">
+                            Learn step-by-step what to do for a minor burn, cut, or injury.
+                        </div>
+                    </div>
+                    
+                    <div class="suggestion-card" onclick="selectSuggestion('wellness')">
+                        <div class="card-header">
+                            <span class="card-icon">💚</span>
+                            <span class="card-title">Boost emotional wellness</span>
+                        </div>
+                        <div class="card-description">
+                            Receive calming affirmations and stress-relief exercises when feeling anxious.
+                        </div>
+                    </div>
+                    
+                    <div class="suggestion-card" onclick="selectSuggestion('sleep')">
+                        <div class="card-header">
+                            <span class="card-icon">😴</span>
+                            <span class="card-title">Sleep and relaxation tips</span>
+                        </div>
+                        <div class="card-description">
+                            Ask for bedtime routines, guided breathing, or music suggestions for better sleep.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <button class="attachment-btn" onclick="attachFile()">📎</button>
+                    <input type="text" class="chat-input" placeholder="Message WellnessHub Assistant..." onkeypress="handleEnter(event)">
+                    <button class="voice-btn" onclick="startVoice()">🎤</button>
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
