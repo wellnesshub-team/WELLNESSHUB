@@ -7,12 +7,12 @@ from pydantic import BaseModel
 from groq import Groq
 import os
 from dotenv import load_dotenv
-<<<<<<< HEAD
-=======
+from fastapi import Form
+
+
 
 # Load environment variables from .env file
 load_dotenv()
->>>>>>> a629bf14a60a90c358f836ac2cd632e5247ab2e7
 
 app = FastAPI()
 
@@ -44,10 +44,29 @@ class ChatRequest(BaseModel):
 async def root(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
+# Login page
+@app.get("/login", response_class=HTMLResponse)
+async def login_page(request: Request):
+    return templates.TemplateResponse("login.html", {"request": request})
+
 # New endpoint to serve the chatbot page
 @app.get("/chatbot", response_class=HTMLResponse)
 async def get_chatbot(request: Request):
     return templates.TemplateResponse("chatbot.html", {"request": request})
+
+
+# Pydantic model for login request
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+@app.post("/login")
+async def login(email: str = Form(...), password: str = Form(...)):
+    if email == "admin@gmail.com" and password == "1234":
+        return {"message": "Login successful!"}
+    else:
+        return {"message": "Invalid email or password"}
+
 
 # Chatbot endpoint (for Medical FAQ, Symptom Checker, etc.)
 @app.post("/api/chat")

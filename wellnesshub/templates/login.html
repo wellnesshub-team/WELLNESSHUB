@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | WellnessHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl w-full max-w-md p-8">
+    <h2 class="text-2xl font-bold text-center text-green-700 mb-6">Welcome Back</h2>
+
+    <form action="/login" method="post" class="space-y-5">
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" id="email" name="email" required
+          class="w-full px-4 py-2 mt-1 border rounded-xl focus:ring-2 focus:ring-green-400 focus:outline-none" />
+      </div>
+
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input type="password" id="password" name="password" required
+          class="w-full px-4 py-2 mt-1 border rounded-xl focus:ring-2 focus:ring-green-400 focus:outline-none" />
+      </div>
+
+      <!-- Login Button -->
+      <button type="submit"
+        class="w-full bg-green-600 text-white font-semibold py-2 px-4 rounded-xl hover:bg-green-700 transition">
+        Login
+      </button>
+    </form>
+
+    <p class="text-center text-sm text-gray-600 mt-6">
+      Don’t have an account?
+      <a href="/register" class="text-green-600 font-medium hover:underline">Register</a>
+    </p>
+  </div>
+</body>
+</html>
+
