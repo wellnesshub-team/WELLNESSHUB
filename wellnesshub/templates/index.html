@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellnessHub - AI-Powered Medical & Emotional Support Assistant</title>
+    
+    <style>
+        /* Tailwind CSS for core styles */
+        @import url('https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css');
+
+        /* Custom styles */
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        .header-bg {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .hero-bg {
+            background-color: #ecfdf5; /* A light green background for the hero section */
+        }
+
+        .get-started-btn {
+            background-color: #10b981; /* A vibrant green */
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* Fully rounded */
+            font-weight: 600;
+            transition-property: background-color, transform;
+            transition-duration: 0.3s;
+            transition-timing-function: ease-in-out;
+        }
+
+        .get-started-btn:hover {
+            background-color: #059669; /* Darker green on hover */
+            transform: scale(1.05); /* Slight scale effect on hover */
+        }
+
+        .feature-card {
+            background-color: #f7f9fa;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .testimonial-card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .footer-bg {
+            background-color: #1f2937; /* Dark gray for the footer */
+        }
+
+        .text-green-brand {
+            color: #10b981;
+        }
+
+        .logo-text {
+            color: #4b5563;
+        }
+        
+        .nav-link {
+            color: #6b7280;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <header class="header-bg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="text-green-brand text-3xl">🌿</span>
+                <a href="/" class="ml-2 text-2xl font-bold logo-text">WellnessHub</a>
+            </div>
+            <ul class="hidden md:flex space-x-8 text-lg font-medium">
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a href="/chatbot" class="get-started-btn hidden md:inline-block">Get Started</a>
+        </nav>
+    </header>
+
+    <section class="hero-bg py-20 md:py-32">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">Your Personal <span class="text-green-brand">AI Wellness Partner</span></h1>
+                <p class="text-lg text-gray-700 mb-8 max-w-lg mx-auto md:mx-0">WellnessHub is an intelligent assistant designed to support your health journey with a medical FAQ chatbot, symptom checker, and emotional support tools.</p>
+                <a href="/chatbot" class="get-started-btn text-lg font-bold">Start Your Journey Now</a>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="/static/images/istockphoto-1496103633-612x612.jpg " alt="WellnessHub app interface" class="rounded-3xl shadow-2xl w-full max-w-md">
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Key Features of WellnessHub</h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">A comprehensive suite of tools to support your physical and emotional well-being.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="feature-card">
+                    <div class="text-green-brand text-5xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold mb-2">Medical FAQ Chatbot</h3>
+                    <p class="text-gray-600">Ask health questions and get simplified, AI-powered answers from our assistant.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-green-brand text-5xl mb-4">🩺</div>
+                    <h3 class="text-xl font-bold mb-2">Symptom Checker</h3>
+                    <p class="text-gray-600">Enter symptoms and receive possible health conditions and initial advice to guide you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-green-brand text-5xl mb-4">🧘</div>
+                    <h3 class="text-xl font-bold mb-2">Mental Health Exercises</h3>
+                    <p class="text-gray-600">Access guided breathing, meditation, and stress relief activities to calm your mind.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-green-brand text-5xl mb-4">🎵</div>
+                    <h3 class="text-xl font-bold mb-2">Mood-Based Music & Quotes</h3>
+                    <p class="text-gray-600">Boost your mood with curated audio and motivational quotes tailored for you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-green-brand text-5xl mb-4">😴</div>
+                    <h3 class="text-xl font-bold mb-2">Sleep Tracker with Tips</h3>
+                    <p class="text-gray-600">Log your sleep patterns and get personalized suggestions to improve your sleep quality.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-green-brand text-5xl mb-4">📍</div>
+                    <h3 class="text-xl font-bold mb-2">Nearby Health Resources</h3>
+                    <p class="text-gray-600">Quickly find hospitals, clinics, and emergency centers near your location.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-20 bg-green-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">What Our Users Say</h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Hear from the people whose lives have been transformed by WellnessHub.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card">
+                    <p class="italic text-gray-700 mb-6">"The symptom checker gave me peace of mind before my doctor's appointment. It's a lifesaver!"</p>
+                    <div class="flex items-center">
+                        <img src="/static/images/userfeedback.jpg" alt="Jane Doe" class="w-16 h-16 rounded-full object-cover border-4 border-green-brand">
+                        <div class="ml-4">
+                            <h4 class="font-bold text-xl">Jane Doe</h4>
+                            <p class="text-gray-500">Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="italic text-gray-700 mb-6">"I love the mood tracker! The daily suggestions for meditation have made a huge difference in my stress levels."</p>
+                    <div class="flex items-center">
+                        <img src="/static/images/male .png" alt="John Smith" class="w-16 h-16 rounded-full object-cover border-4 border-green-brand">
+                        <div class="ml-4">
+                            <h4 class="font-bold text-xl">John Smith</h4>
+                            <p class="text-gray-500">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="italic text-gray-700 mb-6">"The Panic Button is a feature I hope I never have to use, but knowing it's there is incredibly reassuring."</p>
+                    <div class="flex items-center">
+                        <img src="/static/images/female.png" alt="Emily White" class="w-16 h-16 rounded-full object-cover border-4 border-green-brand">
+                        <div class="ml-4">
+                            <h4 class="font-bold text-xl">Emily White</h4>
+                            <p class="text-gray-500">Freelancer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer-bg text-gray-400 py-12">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center mb-4">
+                    <span class="text-green-brand text-3xl">🌿</span>
+                    <span class="ml-2 text-2xl font-bold text-white">WellnessHub</span>
+                </div>
+                <p class="text-gray-500">Your one-stop platform for AI-powered medical guidance and emotional support.</p>
+                <div class="flex space-x-4 mt-4 text-gray-400">
+                    <a href="#" class="hover:text-green-brand transition-colors duration-300">Twitter</a>
+                    <a href="#" class="hover:text-green-brand transition-colors duration-300">LinkedIn</a>
+                    <a href="#" class="hover:text-green-brand transition-colors duration-300">Instagram</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold text-white text-xl mb-4">Quick Links</h3>
+                <ul>
+                    <li class="mb-2"><a href="#features" class="hover:text-green-brand transition-colors duration-300">Features</a></li>
+                    <li class="mb-2"><a href="#testimonials" class="hover:text-green-brand transition-colors duration-300">Testimonials</a></li>
+                    <li class="mb-2"><a href="#contact" class="hover:text-green-brand transition-colors duration-300">Contact</a></li>
+                    <li class="mb-2"><a href="#" class="hover:text-green-brand transition-colors duration-300">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold text-white text-xl mb-4">Contact Us</h3>
+                <p class="text-gray-500">support@wellnesshub.com</p>
+                <p class="text-gray-500">123 Wellness Ave, Health City</p>
+                <p class="text-gray-500">+1 (555) 123-4567</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-white text-xl mb-4">Newsletter</h3>
+                <p class="text-gray-500 mb-4">Stay updated with our latest news and features.</p>
+                <input type="email" placeholder="Your email address" class="bg-gray-800 text-white px-4 py-3 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-green-brand">
+            </div>
+        </div>
+        <div class="mt-12 text-center text-gray-500 border-t border-gray-800 pt-8">
+            <p>&copy; 2024 WellnessHub. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
