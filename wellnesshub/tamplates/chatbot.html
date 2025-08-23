@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellnessHub - Health & Wellness Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8f9fa;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background-color: #e9ecef;
+            border-right: 1px solid #dee2e6;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .logo {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .nav-section {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            gap: 12px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background-color: #f1f3f4;
+            color: #495057;
+        }
+
+        .nav-item.active {
+            background-color: #f1f3f4;
+            color: #495057;
+        }
+
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+            opacity: 0.7;
+        }
+
+        .add-button {
+            position: absolute;
+            top: 80px;
+            left: 20px;
+            width: 36px;
+            height: 36px;
+            background: #22c55e;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+            transition: all 0.2s;
+        }
+
+        .add-button:hover {
+            background: #16a34a;
+            transform: translateY(-1px);
+        }
+
+        .user-profile {
+            padding: 20px 24px;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 24px 40px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .login-btn {
+            background: #22c55e;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #16a34a;
+        }
+
+        .content {
+            padding: 40px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 800px;
+        }
+
+        .suggestion-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .card-description {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chat-input-container {
+            padding: 24px 40px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 12px 20px;
+            gap: 12px;
+            max-width: 800px;
+        }
+
+        .attachment-btn, .voice-btn {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.2s;
+        }
+
+        .attachment-btn:hover, .voice-btn:hover {
+            color: #22c55e;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .chat-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .send-btn {
+            background: #22c55e;
+            border: none;
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #16a34a;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 240px;
+            }
+            
+            .suggestions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 24px;
+            }
+            
+            .header {
+                padding: 20px 24px;
+            }
+            
+            .chat-input-container {
+                padding: 20px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+            </div>
+            
+            <button class="add-button" onclick="addNewChat()">+</button>
+            
+            <div class="nav-section">
+                <div class="nav-item active" onclick="setActiveNav(this, 'home')">
+                    <span class="nav-icon">🏠</span>
+                    Home
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'account')">
+                    <span class="nav-icon">👤</span>
+                    My account
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'personalize')">
+                    <span class="nav-icon">✓</span>
+                    Personalize
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'notifications')">
+                    <span class="nav-icon">🔔</span>
+                    Notifications
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'appearance')">
+                    <span class="nav-icon">🎨</span>
+                    Appearance
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'purchases')">
+                    <span class="nav-icon">💳</span>
+                    Purchases
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'settings')">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'voice')">
+                    <span class="nav-icon">✓</span>
+                    Voice Support
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'language')">
+                    <span class="nav-icon">🌐</span>
+                    Language
+                </div>
+                <div class="nav-item" onclick="setActiveNav(this, 'incognito')">
+                    <span class="nav-icon">👤</span>
+                    Incognito
+                </div>
+                <div class="nav-item" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    Logout
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <div class="profile-pic"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>How can I help you today?</h1>
+                <button class="login-btn" onclick="login()">Login</button>
+            </div>
+            
+            <div class="content">
+                <div class="suggestions-grid">
+                    <div class="suggestion-card" onclick="selectSuggestion('fever')">
+                        <div class="card-header">
+                            <span class="card-icon">🤒</span>
+                            <span class="card-title">Check symptoms for fever and sore throat</span>
+                        </div>
+                        <div class="card-description">
+                            Ask WellnessHub about possible causes, home care tips, and when to see a doctor.
+                        </div>
+                    </div>
+                    
+                    <div class="suggestion-card" onclick="selectSuggestion('firstaid')">
+                        <div class="card-header">
+                            <span class="card-icon">🩹</span>
+                            <span class="card-title">Get quick first-aid help</span>
+                        </div>
+                        <div class="card-description">
+                            Learn step-by-step what to do for a minor burn, cut, or injury.
+                        </div>
+                    </div>
+                    
+                    <div class="suggestion-card" onclick="selectSuggestion('wellness')">
+                        <div class="card-header">
+                            <span class="card-icon">💚</span>
+                            <span class="card-title">Boost emotional wellness</span>
+                        </div>
+                        <div class="card-description">
+                            Receive calming affirmations and stress-relief exercises when feeling anxious.
+                        </div>
+                    </div>
+                    
+                    <div class="suggestion-card" onclick="selectSuggestion('sleep')">
+                        <div class="card-header">
+                            <span class="card-icon">😴</span>
+                            <span class="card-title">Sleep and relaxation tips</span>
+                        </div>
+                        <div class="card-description">
+                            Ask for bedtime routines, guided breathing, or music suggestions for better sleep.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <button class="attachment-btn" onclick="attachFile()">📎</button>
+                    <input type="text" class="chat-input" placeholder="Message WellnessHub Assistant..." onkeypress="handleEnter(event)">
+                    <button class="voice-btn" onclick="startVoice()">🎤</button>
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        function setActiveNav(element, section) {
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked item
+            element.classList.add('active');
+            
+            // You can add section-specific content loading here
+            console.log(`Navigated to: ${section}`);
+        }
+
+        // Suggestion card functionality
+        function selectSuggestion(type) {
+            const suggestions = {
+                fever: "I'd like to check symptoms for fever and sore throat. Can you help me understand possible causes and when I should see a doctor?",
+                firstaid: "I need quick first-aid help. Can you guide me through treating a minor injury?",
+                wellness: "I'm feeling anxious and would like some stress-relief exercises and calming affirmations.",
+                sleep: "I'm having trouble sleeping. Can you suggest some bedtime routines or relaxation techniques?"
+            };
+            
+            document.querySelector('.chat-input').value = suggestions[type] || '';
+            document.querySelector('.chat-input').focus();
+        }
+
+        // Chat functionality
+        function sendMessage() {
+            const input = document.querySelector('.chat-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                console.log('Sending message:', message);
+                // Here you would typically send the message to your backend
+                // For now, we'll just clear the input
+                input.value = '';
+                
+                // Simulate a response (in a real app, this would come from your backend)
+                setTimeout(() => {
+                    alert(`Thank you for your message: "${message}". In a real application, this would be processed by the WellnessHub AI.`);
+                }, 500);
+            }
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Additional functionality
+        function addNewChat() {
+            console.log('Starting new chat...');
+            document.querySelector('.chat-input').value = '';
+            alert('New chat started! You can now ask me anything about health and wellness.');
+        }
+
+        function login() {
+            alert('Login functionality would be implemented here.');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                alert('Logout functionality would be implemented here.');
+            }
+        }
+
+        function attachFile() {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*,.pdf,.doc,.docx';
+            fileInput.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    alert(`File selected: ${file.name}`);
+                    // Here you would typically upload the file
+                }
+            };
+            fileInput.click();
+        }
+
+        function startVoice() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = function() {
+                    console.log('Voice recognition started');
+                    document.querySelector('.voice-btn').style.color = '#ef4444';
+                };
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.querySelector('.chat-input').value = transcript;
+                };
+                
+                recognition.onend = function() {
+                    document.querySelector('.voice-btn').style.color = '#6b7280';
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    document.querySelector('.voice-btn').style.color = '#6b7280';
+                };
+                
+                recognition.start();
+            } else {
+                alert('Speech recognition is not supported in your browser.');
+            }
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('WellnessHub initialized');
+            document.querySelector('.chat-input').focus();
+        });
+    </script>
+</body>
+</html>
