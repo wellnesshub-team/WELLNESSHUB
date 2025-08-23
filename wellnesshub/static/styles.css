@@ -1,0 +1,12 @@
+/* Custom styles if needed */
+body {
+    font-family: 'Arial', sans-serif;
+}
+
+.shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.rounded-full {
+    border-radius: 9999px;
+}

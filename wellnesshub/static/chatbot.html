@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Assistant - WellnessHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body class="bg-gray-100 font-sans flex h-screen">
+    <aside class="bg-white w-64 shadow p-4">
+        <h2 class="text-xl font-bold mb-4">Chat History</h2>
+        <ul id="chat-history" class="space-y-2">
+            <li><a href="#" class="text-green-500">New Chat</a></li>
+        </ul>
+        <hr class="my-4">
+        <ul class="space-y-2">
+            <li><a href="/" class="text-gray-600 hover:text-green-500">Home</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">My Account</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Personalize</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Notifications</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Appearance</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Purchases</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Settings</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Voice Support</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Language</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-500">Incognito</a></li>
+            <li><a href="/static/login.html" class="text-gray-600 hover:text-green-500">Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="flex-1 p-6">
+        <h1 class="text-2xl font-bold mb-4">How can I help you today?</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div class="bg-white p-4 rounded-lg shadow">
+                <h3 class="text-orange-500 font-bold">Check symptoms for fever and sore throat</h3>
+                <p>Ask WellnessHub about possible causes, home care tips, and when to see a doctor.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <h3 class="text-blue-500 font-bold">Get quick first-aid help</h3>
+                <p>Learn step-by-step what to do for a minor burn, cut, or injury.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <h3 class="text-green-500 font-bold">Boost emotional wellness</h3>
+                <p>Receive calming affirmations and stress-relief exercises when feeling anxious.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <h3 class="text-yellow-500 font-bold">Sleep and relaxation tips</h3>
+                <p>Ask for bedtime routines, guided breathing, or music suggestions for better sleep.</p>
+            </div>
+        </div>
+
+        <div id="chat-container" class="bg-white p-4 rounded-lg shadow h-96 overflow-y-auto mb-4"></div>
+
+        <div class="flex">
+            <input id="user-input" type="text" placeholder="Message WellnessHub Assistant..." class="flex-1 p-4 border rounded-l-lg">
+            <button id="send-btn" class="bg-green-500 text-white px-4 py-2 rounded-r-lg">Send</button>
+            <button id="voice-btn" class="bg-green-500 text-white px-4 py-2 ml-2 rounded">🎙️</button>
+            <button id="panic-btn" class="bg-red-500 text-white px-4 py-2 ml-2 rounded">🆘 Panic</button>
+        </div>
+
+        <!-- Mood Tracker Section -->
+        <div id="mood-tracker" class="mt-8">
+            <h2 class="text-xl font-bold mb-4">Mood Tracker & Journal</h2>
+            <select id="mood-select" class="p-2 border rounded">
+                <option>Happy</option>
+                <option>Sad</option>
+                <option>Anxious</option>
+                <option>Relaxed</option>
+            </select>
+            <textarea id="journal-entry" placeholder="Journal your thoughts..." class="w-full p-2 border rounded mt-2"></textarea>
+            <button id="save-mood" class="bg-green-500 text-white px-4 py-2 mt-2 rounded">Save</button>
+            <div id="mood-suggestions" class="mt-4"></div>
+        </div>
+
+        <!-- Sleep Tracker Section -->
+        <div id="sleep-tracker" class="mt-8">
+            <h2 class="text-xl font-bold mb-4">Sleep Tracker with Tips</h2>
+            <input id="sleep-hours" type="number" placeholder="Hours slept" class="p-2 border rounded">
+            <button id="save-sleep" class="bg-green-500 text-white px-4 py-2 ml-2 rounded">Log Sleep</button>
+            <div id="sleep-tips" class="mt-4"></div>
+        </div>
+
+        <!-- Daily Checklist Section -->
+        <div id="checklist" class="mt-8">
+            <h2 class="text-xl font-bold mb-4">Daily Wellness Checklist</h2>
+            <ul id="checklist-items" class="space-y-2">
+                <!-- JS will populate -->
+            </ul>
+            <div id="rewards" class="mt-4">Points: 0</div>
+        </div>
+
+        <!-- Nearby Resources Section -->
+        <div id="nearby" class="mt-8">
+            <h2 class="text-xl font-bold mb-4">Nearby Health Resources</h2>
+            <button id="find-nearby" class="bg-green-500 text-white px-4 py-2 rounded">Find Nearby</button>
+            <div id="resources-list" class="mt-4"></div>
+        </div>
+
+        <!-- Mental Health Exercises (Static for simplicity) -->
+        <div id="exercises" class="mt-8">
+            <h2 class="text-xl font-bold mb-4">Mental Health Exercises</h2>
+            <p>Guided Breathing: Inhale for 4 seconds, hold for 4, exhale for 4.</p>
+            <!-- Add more via JS if needed -->
+        </div>
+    </main>
+</body>
+</html>
